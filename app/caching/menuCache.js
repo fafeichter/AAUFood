@@ -121,7 +121,7 @@ class MenuCache {
                 }
             });
         } catch (error) {
-            winston.error(error);
+            winston.error(`Menu update of "${restaurantId}" failed`);
         }
     }
 

@@ -7,6 +7,15 @@ const sharp = require("sharp");
 const PdfCounter = require("page-count").PdfCounter;
 const downloadDirectory = '/tmp';
 
+// The pdf.js version bundled with "page-count" logs these harmless warnings via console.log and offers no way to disable them
+const pdfHexWarning = /^Warning: Ignoring invalid character ".*" in hex string$/;
+const originalConsoleLog = console.log;
+console.log = (...args) => {
+    if (!pdfHexWarning.test(args[0])) {
+        originalConsoleLog.apply(console, args);
+    }
+};
+
 async function jpg2Base64Image(jpgUrl, restaurantId) {
     const jpgFilePath = `${downloadDirectory}/${restaurantId}.jpg`;
 
